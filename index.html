@@ -83,8 +83,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding-top:48px;pa
     <div class="wordmark">MotoKafela</div>
     <h1>Ride together.<br>Nobody gets left behind.</h1>
     <p class="sub">Plan trips with your crew, track your fuel and find help on the road, all in one app made by a rider.</p>
-    <a class="btn dl" href="https://github.com/unomanuSh/motokafela/releases/latest">Download for Android</a>
-    <p class="note">Free. <span id="ver">Checking latest release...</span> Downloaded from our official GitHub releases.<br>Your phone may ask you to allow the install.</p>
+    <a class="btn dl" href="https://github.com/MotoKafela/motokafela.github.io/releases/latest">Download for Android</a>
+    <p class="note">Free. <span id="ver">Latest version.</span> Downloaded from our official GitHub releases.<br>Your phone may ask you to allow the install.</p>
     <div class="odo glass" id="odo" hidden>
       <div class="digits" id="digits" aria-hidden="true"></div>
       <p><span id="count"></span> downloads so far</p>
@@ -104,13 +104,13 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding-top:48px;pa
   <section class="story glass">
     <h2>Why I built it</h2>
     <p>Five years of touring taught me the hard parts: losing a friend in the hills, forgetting who paid for fuel, searching for blood or a mechanic far from home. MotoKafela puts the answers in one place.</p>
-    <a class="btn dl" href="https://github.com/unomanuSh/motokafela/releases/latest">Download for Android</a>
+    <a class="btn dl" href="https://github.com/MotoKafela/motokafela.github.io/releases/latest">Download for Android</a>
   </section>
 </main>
 <footer>© 2026 MotoKafela. By riders, for riders.</footer>
 <script>
 const $=id=>document.getElementById(id), root=document.documentElement;
-const OWNER='unomanuSh', REPO='motokafela';
+const OWNER='MotoKafela', REPO='motokafela.github.io';
 function setTheme(t){root.dataset.theme=t;$('theme').setAttribute('aria-pressed',t==='light')}
 let saved;try{saved=localStorage.getItem('mk-theme')}catch(e){}
 setTheme(saved||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
@@ -144,9 +144,9 @@ async function syncLatestRelease(){
   }catch(e){}
 }
 
-let shown=0;
+let shown=-1;
 function show(n){
-  if(!n||n===shown)return;shown=n;
+  if(n===shown)return;shown=n;
   const s=String(n).padStart(5,'0'),box=$('digits');
   if(box.children.length!==s.length)box.innerHTML=[...s].map(()=>'<div class="d"><div>'+[0,1,2,3,4,5,6,7,8,9].map(i=>'<span>'+i+'</span>').join('')+'</div></div>').join('');
   $('odo').hidden=false;$('count').textContent=n.toLocaleString();
@@ -160,7 +160,7 @@ async function count(){
     show(total);try{localStorage.setItem('mk-count',total)}catch(e){}
   }catch(e){}
 }
-try{show(Number(localStorage.getItem('mk-count')))}catch(e){}
+try{const c=Number(localStorage.getItem('mk-count'));if(c)show(c)}catch(e){}
 syncLatestRelease();
 count();setInterval(()=>{syncLatestRelease();count();},120000);
 </script>
