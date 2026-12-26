@@ -1,8 +1,8 @@
 {
-  "latest_version_code": 2026003746,
+  "latest_version_code": 2026003748,
   "latest_version_name": "0.26.cfa",
-  "min_version_code": 2026003746,
+  "min_version_code": 2026003748,
   "apk_url": "https://github.com/MotoKafela/motokafela.github.io/releases/download/0.26.cfa/MotoKafela.0.26.cfa.apk",
-  "sha256": "a3f0b841e704576b10f67e8466a01014cccbe0cb5845a7eeb4640b7bc3e4152a",
+  "sha256": "261fbc63743397670842cb02f93e599169180a106ebb2c44f6b685a4855f2434",
   "release_notes": "Bug fixes and stability improvements."
 }
